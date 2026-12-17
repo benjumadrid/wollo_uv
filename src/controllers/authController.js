@@ -98,7 +98,9 @@ export const login = async (req, res) => {
 
     const student = result.rows[0];
     if (!student.password_hash) {
-      return res.status(401).json({ error: 'This account has no password set. Please register a new account.' });
+      return res.status(401).json({
+        error: "This account was created with Google. Please tap 'Continue with Google' below and choose the email you used to create the account to sign in."
+      });
     }
 
     const isMatch = await bcrypt.compare(String(password), student.password_hash);
@@ -249,5 +251,56 @@ export const googleAuth = async (req, res) => {
   } catch (error) {
     console.error('Google auth error:', error);
     return res.status(500).json({ error: 'Could not complete Google Sign-In.' });
+  }
+};
+
+// POST /api/auth/forgot-password (Send reset request to admin Telegram bot)
+export const forgotPassword = async (req, res) => {
+  try {
+    const cleanEmail = (req.body?.email || '').trim().toLowerCase();
+    if (!cleanEmail) {
+      return res.status(400).json({ error: 'Please enter your email address.' });
+    }
+
+    const result = await pool.query(
+      'SELECT id, full_name, email, department, year, password_hash FROM students WHERE LOWER(email) = $1',
+      [cleanEmail]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'No account found with that email address.' });
+    }
+
+    const student = result.rows[0];
+    if (!student.password_hash) {
+      return res.status(400).json({
+        error: "This account was created with Google. Please tap 'Continue with Google' below and choose the email you used to create the account to sign in."
+      });
+    }
+
+    const tgToken = process.env.TELEGRAM_BOT_TOKEN;
+    const tgChatId = process.env.TELEGRAM_CHAT_ID;
+    if (tgToken && tgChatId) {
+      const msg = [
+        '🔑 Password Reset Request',
+        `Student: ${student.full_name} (${student.department || 'KIOT'} Y${student.year || 1})`,
+        `Email: ${student.email}`,
+        '',
+        'Reply with a temporary password:',
+        `/resetpass ${student.email} Temp1234`
+      ].join('\n');
+
+      await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: tgChatId, text: msg })
+      }).catch(() => {});
+    }
+
+    return res.json({
+      message: 'Reset request sent! Contact @Benju_Madridsta on Telegram to get your temporary password.'
+    });
+  } catch (error) {
+    console.error('Forgot password error:', error);
+    return res.status(500).json({ error: 'Could not send password reset request.' });
   }
 };

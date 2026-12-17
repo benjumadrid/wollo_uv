@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import bcrypt from 'bcryptjs';
 import pool from '../config/db.js';
 import { ensureBanColumns } from '../middleware/authMiddleware.js';
 import { emitLiveUpdate } from '../config/socket.js';
@@ -74,6 +75,31 @@ export function startTelegramAdminBot() {
         if (!msg || String(msg.chat?.id) !== adminChatId || !msg.text) continue;
 
         const text = msg.text.trim();
+        if (text.startsWith('/resetpass ')) {
+          const parts = text.slice(11).trim().split(/\s+/);
+          const email = parts[0]?.toLowerCase();
+          const newPass = parts.slice(1).join(' ');
+          if (!email || !newPass || newPass.length < 6) {
+            await sendTgReply(token, adminChatId, 'Usage: /resetpass student@gmail.com newpass123 (min 6 chars)');
+            continue;
+          }
+          const salt = await bcrypt.genSalt(10);
+          const hash = await bcrypt.hash(newPass, salt);
+          const r = await pool.query(
+            'UPDATE students SET password_hash = $1 WHERE LOWER(email) = $2 RETURNING full_name, email',
+            [hash, email]
+          );
+          if (r.rows.length === 0) {
+            await sendTgReply(token, adminChatId, `No student found with email: ${email}`);
+          } else {
+            await sendTgReply(
+              token,
+              adminChatId,
+              `🔑 Password reset for ${r.rows[0].full_name} (${r.rows[0].email})!\nTemporary password: ${newPass}`
+            );
+          }
+          continue;
+        }
         if (text.startsWith('/ban ')) {
           const parts = text.slice(5).trim().split(/\s+/);
           const email = parts[0]?.toLowerCase();
