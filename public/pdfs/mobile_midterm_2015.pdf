@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1981 >>
+stream
+BT /F2 16 Tf 50 740 Td (WOLLO UNIVERSITY - KOMBOLCHA INSTITUTE OF TECHNOLOGY) Tj ET
+BT /F1 10 Tf 50 722 Td (Department of Software Engineering | Course: SEng3101 - Mobile Application Development) Tj ET
+0.02 0.42 0.31 rg 50 710 512 2 re f
+0.02 0.42 0.31 rg 50 678 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 680 Td (Part I: Midterm Exam Questions (2015 E.C. - 30 Marks)) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 662 Td (Question 1: Explain React Native component lifecycle hooks (Mount, Update, Unmount).) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 647 Td (Question 2: Compare State vs Props with examples in cross-platform development.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 632 Td (Question 3: How does React Native Bridge communicate between JS and Native Android code?) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 617 Td (Question 4: Design an offline persistence caching strategy using AsyncStorage.) Tj ET
+0.02 0.42 0.31 rg 50 590 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 592 Td (Part II: Model Answers and Grading Scheme) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 574 Td (Answer 1: Mount (constructor, render, componentDidMount) -> Update (render, componentDidUpdate).) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 559 Td (Answer 2: Props are read-only passed from parent; State is local, mutable via setState or hooks.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 544 Td (Answer 3: Bridge serializes JSON messages asynchronously over batched queue to native modules.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 529 Td (Answer 4: Store serialized user tokens and cache grade records to handle spotty campus Wi-Fi.) Tj ET
+0.02 0.42 0.31 rg 50 502 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 504 Td (Course Instructor Note) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 486 Td (Exam verified by KIOT Software Engineering Curriculum Committee. Max Score: 30.) Tj ET
+0.7 0.7 0.7 rg 50 50 512 1 re f
+0.4 0.4 0.4 rg BT /F1 8 Tf 50 38 Td (Wollo University - Kombolcha Institute of Technology Academic Vault - Confidential Study Material) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002283 00000 n 
+0000002353 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2428
+%%EOF

@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1373 >>
+stream
+BT /F2 16 Tf 50 740 Td (WOLLO UNIVERSITY - KOMBOLCHA INSTITUTE OF TECHNOLOGY) Tj ET
+BT /F1 10 Tf 50 722 Td (Department of Information Systems | Course: InSy2041 - Systems Analysis and Design) Tj ET
+0.02 0.42 0.31 rg 50 710 512 2 re f
+0.02 0.42 0.31 rg 50 678 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 680 Td (Chapter 1-3: SDLC, Agile & Requirements Engineering) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 662 Td (SDLC Phases: Planning, Analysis, Design, Implementation, Maintenance.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 647 Td (Functional vs Non-Functional Requirements (Performance, Security, Usability).) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 632 Td (Feasibility Study: Technical, Economic (ROI, Payback Period), Operational.) Tj ET
+0.02 0.42 0.31 rg 50 605 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 607 Td (Chapter 4-5: Process & Data Modeling (DFD & UML)) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 589 Td (Context Diagram (Level 0 DFD) -> Level 1 DFD decomposition rules.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 574 Td (UML Diagrams: Use Case, Class Diagram, Sequence Diagram, Activity Diagram.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 559 Td (Case Study: Designing KIOT Library & Gibbi Smart Card Workflow.) Tj ET
+0.7 0.7 0.7 rg 50 50 512 1 re f
+0.4 0.4 0.4 rg BT /F1 8 Tf 50 38 Td (Wollo University - Kombolcha Institute of Technology Academic Vault - Confidential Study Material) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001675 00000 n 
+0000001745 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1820
+%%EOF

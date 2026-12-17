@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 873 >>
+stream
+BT /F2 18 Tf 50 740 Td (WOLLO UNIVERSITY - KIOT) Tj ET
+BT /F1 11 Tf 50 720 Td (Department of Software Engineering - Mobile App Dev (SEng3101)) Tj ET
+0.2 0.5 0.3 rg 50 710 512 2 re f
+BT /F2 13 Tf 50 680 Td (Part I: Midterm Exam Questions (2015 E.C.)) Tj ET
+BT /F1 10 Tf 50 660 Td (1. Explain the React Native component lifecycle.) Tj ET
+BT /F1 10 Tf 50 644 Td (2. Differentiate between Props and State in mobile architecture.) Tj ET
+BT /F1 10 Tf 50 628 Td (3. Design an offline persistence strategy using AsyncStorage.) Tj ET
+BT /F2 13 Tf 50 600 Td (Model Solutions & Grading Key) Tj ET
+BT /F1 10 Tf 50 580 Td (1. Mounting: constructor, componentDidMount, render.) Tj ET
+BT /F1 10 Tf 50 564 Td (2. Props are immutable parent inputs; State is mutable component data.) Tj ET
+BT /F1 10 Tf 50 548 Td (3. AsyncStorage provides persistent key-value storage across reboots.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001174 00000 n 
+0000001244 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1319
+%%EOF

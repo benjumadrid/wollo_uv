@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1683 >>
+stream
+BT /F2 16 Tf 50 740 Td (WOLLO UNIVERSITY - KOMBOLCHA INSTITUTE OF TECHNOLOGY) Tj ET
+BT /F1 10 Tf 50 722 Td (Department of Computer Science | Course: CoSc2052 - Database Systems) Tj ET
+0.02 0.42 0.31 rg 50 710 512 2 re f
+0.02 0.42 0.31 rg 50 678 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 680 Td (Final Exam Model Questions & Review Guide (50 Marks)) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 662 Td (Problem 1: Draw an Entity Relationship (ER) diagram for Wollo Gibbi Meal Ticketing.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 647 Td (Problem 2: Normalize the Student Enrollment relation from 1NF to 3NF and BCNF.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 632 Td (Problem 3: Write SQL queries demonstrating JOIN, GROUP BY, HAVING, and nested subqueries.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 617 Td (Problem 4: Explain ACID properties and 2-Phase Locking (2PL) protocol in transactions.) Tj ET
+0.02 0.42 0.31 rg 50 590 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 592 Td (Key Conceptual Summaries) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 574 Td (1NF: Eliminate repeating groups. Atomic column values only.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 559 Td (2NF: 1NF + Remove partial functional dependencies (all non-key attributes fully dependent).) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 544 Td (3NF: 2NF + Remove transitive dependencies (non-key attribute depends on another non-key).) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 529 Td (ACID: Atomicity (all-or-nothing), Consistency, Isolation (serializable), Durability (persisted).) Tj ET
+0.7 0.7 0.7 rg 50 50 512 1 re f
+0.4 0.4 0.4 rg BT /F1 8 Tf 50 38 Td (Wollo University - Kombolcha Institute of Technology Academic Vault - Confidential Study Material) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001985 00000 n 
+0000002055 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2130
+%%EOF

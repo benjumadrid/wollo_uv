@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1660 >>
+stream
+BT /F2 16 Tf 50 740 Td (WOLLO UNIVERSITY - KOMBOLCHA INSTITUTE OF TECHNOLOGY) Tj ET
+BT /F1 10 Tf 50 722 Td (Department of Software Engineering | Course: CoSc3071 - Operating Systems) Tj ET
+0.02 0.42 0.31 rg 50 710 512 2 re f
+0.02 0.42 0.31 rg 50 678 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 680 Td (Lab 1: Linux CLI and Process Management in Ubuntu/Debian) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 662 Td (Commands: ps aux, top, kill -9 <PID>, nice, renice, fork() and execvp() in C.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 647 Td (File Permissions: chmod, chown, symbolic links, file descriptors (stdin 0, stdout 1, stderr 2).) Tj ET
+0.02 0.42 0.31 rg 50 620 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 622 Td (Lab 2: CPU Scheduling Algorithms Simulation) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 604 Td (First-Come First-Served (FCFS) suffering from Convoy Effect.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 589 Td (Shortest Job First (SJF) and Shortest Remaining Time First (SRTF) optimal for waiting time.) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 574 Td (Round Robin (RR) with optimal time quantum selection.) Tj ET
+0.02 0.42 0.31 rg 50 547 8 8 re f
+0 0 0 rg BT /F2 12 Tf 65 549 Td (Lab 3: Synchronization Primitives and Semaphores) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 531 Td (POSIX threads (pthread_create, pthread_join) and Mutex locks (pthread_mutex_lock).) Tj ET
+0.15 0.2 0.2 rg BT /F1 9.5 Tf 65 516 Td (Producer-Consumer Problem implementation using counting semaphores (sem_wait, sem_post).) Tj ET
+0.7 0.7 0.7 rg 50 50 512 1 re f
+0.4 0.4 0.4 rg BT /F1 8 Tf 50 38 Td (Wollo University - Kombolcha Institute of Technology Academic Vault - Confidential Study Material) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001962 00000 n 
+0000002032 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2107
+%%EOF
