@@ -70,7 +70,7 @@ const httpServer = http.createServer(app);
 initSocket(httpServer);
 
 // Start server
-httpServer.listen(PORT, async () => {
+httpServer.listen(PORT, '0.0.0.0', async () => {
   console.log(`=============================================================`);
   console.log(`🚀 Wollo UV (KIOT & Dessie) Backend running on port ${PORT}`);
   console.log(`👉 API Root: http://localhost:${PORT}/`);
