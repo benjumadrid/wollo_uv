@@ -33,6 +33,7 @@ import {
   login,
   googleAuth,
   forgotPassword,
+  resetPassword,
   getMe,
   updateProfile
 } from '../controllers/authController.js';
@@ -164,6 +165,7 @@ router.post('/auth/register', register);
 router.post('/auth/login', login);
 router.post('/auth/google', googleAuth);
 router.post('/auth/forgot-password', forgotPassword);
+router.post('/auth/reset-password', resetPassword);
 router.get('/auth/me', requireAuth, getMe);
 router.patch('/auth/profile', requireAuth, updateProfile);
 

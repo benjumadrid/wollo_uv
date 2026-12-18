@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import nodemailer from 'nodemailer';
 import pool from '../config/db.js';
 import { signToken } from '../middleware/authMiddleware.js';
 
@@ -254,7 +255,15 @@ export const googleAuth = async (req, res) => {
   }
 };
 
-// POST /api/auth/forgot-password (Send reset request to admin Telegram bot)
+const ensureResetColumns = async () => {
+  await pool.query(`
+    ALTER TABLE students
+    ADD COLUMN IF NOT EXISTS reset_code VARCHAR(10),
+    ADD COLUMN IF NOT EXISTS reset_expires TIMESTAMP;
+  `);
+};
+
+// POST /api/auth/forgot-password (Send 6-digit OTP to the student's real email inbox)
 export const forgotPassword = async (req, res) => {
   try {
     const cleanEmail = (req.body?.email || '').trim().toLowerCase();
@@ -262,8 +271,10 @@ export const forgotPassword = async (req, res) => {
       return res.status(400).json({ error: 'Please enter your email address.' });
     }
 
+    await ensureResetColumns();
+
     const result = await pool.query(
-      'SELECT id, full_name, email, department, year, password_hash FROM students WHERE LOWER(email) = $1',
+      'SELECT id, full_name, email, password_hash FROM students WHERE LOWER(email) = $1',
       [cleanEmail]
     );
     if (result.rows.length === 0) {
@@ -277,30 +288,100 @@ export const forgotPassword = async (req, res) => {
       });
     }
 
-    const tgToken = process.env.TELEGRAM_BOT_TOKEN;
-    const tgChatId = process.env.TELEGRAM_CHAT_ID;
-    if (tgToken && tgChatId) {
-      const msg = [
-        '🔑 Password Reset Request',
-        `Student: ${student.full_name} (${student.department || 'KIOT'} Y${student.year || 1})`,
-        `Email: ${student.email}`,
-        '',
-        'Reply with a temporary password:',
-        `/resetpass ${student.email} Temp1234`
-      ].join('\n');
-
-      await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: tgChatId, text: msg })
-      }).catch(() => {});
+    const emailUser = process.env.EMAIL_USER;
+    const emailPass = process.env.EMAIL_PASS;
+    if (!emailUser || !emailPass) {
+      return res.status(503).json({
+        error: 'Email reset service is not configured yet on the server (missing EMAIL_USER / EMAIL_PASS).'
+      });
     }
 
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    await pool.query(
+      `UPDATE students
+       SET reset_code = $1, reset_expires = NOW() + INTERVAL '10 minutes'
+       WHERE id = $2`,
+      [code, student.id]
+    );
+
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: { user: emailUser, pass: emailPass }
+    });
+
+    await transporter.sendMail({
+      from: `"KIOT App" <${emailUser}>`,
+      to: student.email,
+      subject: 'KIOT App — Password Reset Code',
+      text: `Hi ${student.full_name || 'Student'},\n\nYour KIOT App password reset code is: ${code}\n\nThis code expires in 10 minutes. If you did not request this, you can safely ignore this email.`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 20px;">
+          <h2 style="color: #046C4E; margin-bottom: 8px;">KIOT App Password Reset</h2>
+          <p style="color: #334155;">Hi <strong>${student.full_name || 'Student'}</strong>,</p>
+          <p style="color: #334155;">Use this 6-digit verification code to reset your password:</p>
+          <div style="background: #ECFDF5; border: 1px solid #046C4E; border-radius: 10px; padding: 16px; text-align: center; margin: 18px 0;">
+            <span style="font-size: 28px; font-weight: 800; letter-spacing: 6px; color: #046C4E;">${code}</span>
+          </div>
+          <p style="color: #64748B; font-size: 13px;">This code expires in 10 minutes. Nobody else can see or use this code.</p>
+        </div>
+      `
+    });
+
     return res.json({
-      message: 'Reset request sent! Contact @Benju_Madridsta on Telegram to get your temporary password.'
+      message: `A 6-digit verification code was sent to ${student.email}. Check your inbox (and Spam folder).`
     });
   } catch (error) {
     console.error('Forgot password error:', error);
-    return res.status(500).json({ error: 'Could not send password reset request.' });
+    return res.status(500).json({ error: 'Could not send reset code. Please try again.' });
+  }
+};
+
+// POST /api/auth/reset-password (Verify 6-digit email OTP and set new password)
+export const resetPassword = async (req, res) => {
+  try {
+    const cleanEmail = (req.body?.email || '').trim().toLowerCase();
+    const code = String(req.body?.code || '').trim();
+    const newPassword = String(req.body?.newPassword || '');
+
+    if (!cleanEmail || !code || !newPassword) {
+      return res.status(400).json({ error: 'Email, 6-digit code, and new password are required.' });
+    }
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: 'New password must be at least 6 characters.' });
+    }
+
+    await ensureResetColumns();
+
+    const result = await pool.query(
+      `SELECT id, reset_code, reset_expires
+       FROM students
+       WHERE LOWER(email) = $1`,
+      [cleanEmail]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'No account found with that email.' });
+    }
+
+    const student = result.rows[0];
+    if (!student.reset_code || student.reset_code !== code) {
+      return res.status(400).json({ error: 'Invalid verification code.' });
+    }
+    if (!student.reset_expires || new Date(student.reset_expires) < new Date()) {
+      return res.status(400).json({ error: 'Verification code has expired. Please request a new one.' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hash = await bcrypt.hash(newPassword, salt);
+    await pool.query(
+      `UPDATE students
+       SET password_hash = $1, reset_code = NULL, reset_expires = NULL
+       WHERE id = $2`,
+      [hash, student.id]
+    );
+
+    return res.json({ message: 'Password updated! You can now sign in with your new password.' });
+  } catch (error) {
+    console.error('Reset password error:', error);
+    return res.status(500).json({ error: 'Could not reset password.' });
   }
 };
