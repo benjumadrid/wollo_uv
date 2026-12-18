@@ -68,7 +68,7 @@ app.use('/api', apiRoutes);
 
 // Public Interactive Download Page
 app.get('/download', (req, res) => {
-  const apkUrl = 'https://expo.dev/artifacts/eas/D-VSkIXnQmbI9rPu9LXev1XLOjB3raVcC-9WbJ6UwmU.apk';
+  const apkUrl = 'https://expo.dev/artifacts/eas/EeSeZDZvE_--BR8M-q5K0ZLezlyce-xz4VjYg59KhWQ.apk';
   res.send(`<!DOCTYPE html>
 <html lang="en">
 <head>
