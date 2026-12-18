@@ -66,6 +66,80 @@ app.get('/', (req, res) => {
 // API Routes
 app.use('/api', apiRoutes);
 
+// Public Interactive Download Page
+app.get('/download', (req, res) => {
+  const apkUrl = 'https://expo.dev/artifacts/eas/iyX1JtKVSg80tk8ALgJJRTybpGI4GFpoZk0u0-ShqnA.apk';
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIOT App — Free Download for Wollo University Students</title>
+  <meta property="og:title" content="KIOT App — Wollo University (KIOT)" />
+  <meta property="og:description" content="Grade Predictor & Wollo SGPA, Academic Vault, and Lost & Found Campus Hub — Free for KIOT Students." />
+  <meta property="og:image" content="https://wollo-uv.onrender.com/public/kiot-poster.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #046C4E 0%, #034D38 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      color: #fff;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+    }
+    .poster {
+      width: 100%;
+      display: block;
+    }
+    .actions {
+      padding: 18px 18px 22px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: #046C4E;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(4,108,78,0.3);
+    }
+    .btn:active { transform: scale(0.98); }
+    .note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="poster" src="/public/kiot-poster.png" alt="KIOT App Poster" />
+    <div class="actions">
+      <a class="btn" href="${apkUrl}">⬇ Download KIOT App Free (.APK)</a>
+      <p class="note">Android • Free for Wollo University (KIOT) Students</p>
+    </div>
+  </div>
+</body>
+</html>`);
+});
+
 const httpServer = http.createServer(app);
 initSocket(httpServer);
 
