@@ -1,7 +1,7 @@
 import pool from '../config/db.js';
 
 let publicLastUpdateId = 0;
-let cachedApkFileId = process.env.PUBLIC_APK_FILE_ID || null;
+let cachedApkMsg = null; // { chatId, messageId }
 
 const DOWNLOAD_PAGE_URL = 'https://wollo-uv.onrender.com/download';
 const DIRECT_APK_URL =
@@ -17,30 +17,30 @@ async function ensureBotSettingsTable() {
   `);
 }
 
-async function getStoredApkFileId() {
-  if (cachedApkFileId) return cachedApkFileId;
+async function getStoredApkMessage() {
+  if (cachedApkMsg) return cachedApkMsg;
   try {
     await ensureBotSettingsTable();
     const res = await pool.query(
-      "SELECT value FROM bot_settings WHERE key = 'public_apk_file_id'"
+      "SELECT value FROM bot_settings WHERE key = 'public_apk_msg'"
     );
     if (res.rows.length > 0) {
-      cachedApkFileId = res.rows[0].value;
+      cachedApkMsg = JSON.parse(res.rows[0].value);
     }
   } catch {
     // ignore
   }
-  return cachedApkFileId;
+  return cachedApkMsg;
 }
 
-async function saveApkFileId(fileId) {
-  cachedApkFileId = fileId;
+async function saveApkMessage(chatId, messageId) {
+  cachedApkMsg = { chatId, messageId };
   await ensureBotSettingsTable();
   await pool.query(
     `INSERT INTO bot_settings (key, value, updated_at)
-     VALUES ('public_apk_file_id', $1, NOW())
+     VALUES ('public_apk_msg', $1, NOW())
      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
-    [fileId]
+    [JSON.stringify(cachedApkMsg)]
   );
 }
 
@@ -97,12 +97,12 @@ export const startPublicDistributionBot = () => {
 
         const chatId = String(msg.chat.id);
 
-        // Allow admin to send KIOT-App.apk directly to @KIOTuserAppBot to cache its file_id
+        // Allow admin to send KIOT-App.apk directly to @KIOTuserAppBot to cache its message for copyMessage
         if (msg.document && adminChatId && chatId === String(adminChatId)) {
-          await saveApkFileId(msg.document.file_id);
+          await saveApkMessage(chatId, msg.message_id);
           await tgCall(token, 'sendMessage', {
             chat_id: chatId,
-            text: `✅ Saved ${msg.document.file_name || 'APK'}! Every student who sends /start will now receive this .apk file directly in Telegram.`
+            text: `✅ Saved ${msg.document.file_name || 'KIOT-App.apk'}! Every student who sends /start will now receive this .apk file directly in Telegram.`
           });
           continue;
         }
@@ -122,12 +122,13 @@ export const startPublicDistributionBot = () => {
           reply_markup: replyMarkup
         });
 
-        const fileId = await getStoredApkFileId();
-        if (fileId) {
-          await tgCall(token, 'sendDocument', {
+        const apkMsg = await getStoredApkMessage();
+        if (apkMsg?.chatId && apkMsg?.messageId) {
+          await tgCall(token, 'copyMessage', {
             chat_id: chatId,
-            document: fileId,
-            caption: '📱 KIOT App (Latest Android .APK) — Install & enjoy!'
+            from_chat_id: apkMsg.chatId,
+            message_id: apkMsg.messageId,
+            caption: '📱 KIOT App (Latest Android .APK) — Tap to install!'
           });
         }
       }
