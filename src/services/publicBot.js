@@ -68,6 +68,10 @@ const WELCOME_TEXT = [
   '1️⃣ <b>Fastest (Recommended):</b> Tap <b>Continue with Google</b> → pick your Gmail → choose your Department & Year once.',
   '2️⃣ <b>Manual Email + Password:</b> Register with your <b>real email</b> so you can receive a 6-digit reset code if you ever forget your password.',
   '',
+  '📲 <b>How to Install on Android:</b>',
+  '1️⃣ Tap <b>KIOT-App.apk</b> below → tap <b>Install</b>.',
+  '2️⃣ If Google Play Protect says <i>"App blocked to protect your device"</i>, tap <b>More details</b> → tap <b>Install anyway</b>.',
+  '',
   '👇 <b>Tap below to download the latest KIOT App (.APK):</b>'
 ].join('\n');
 
