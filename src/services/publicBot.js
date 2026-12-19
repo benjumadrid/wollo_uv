@@ -119,7 +119,7 @@ export const startPublicDistributionBot = () => {
   const poll = async () => {
     try {
       const res = await fetch(
-        `https://api.telegram.org/bot${token}/getUpdates?offset=${publicLastUpdateId + 1}&timeout=5`
+        `https://api.telegram.org/bot${token}/getUpdates?offset=${publicLastUpdateId + 1}&timeout=20`
       );
       if (res.ok) {
         const data = await res.json();
@@ -186,7 +186,7 @@ export const startPublicDistributionBot = () => {
     } catch {
       // Ignore transient network errors
     } finally {
-      setTimeout(poll, 2000);
+      setTimeout(poll, 250);
     }
   };
 
