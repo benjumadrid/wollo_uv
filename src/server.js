@@ -9,6 +9,7 @@ import { testDbConnection } from './config/db.js';
 import { initializeDatabase } from './config/initDb.js';
 import { initSocket } from './config/socket.js';
 import { startTelegramAdminBot } from './services/telegramBot.js';
+import { startPublicDistributionBot } from './services/publicBot.js';
 
 dotenv.config();
 
@@ -155,6 +156,7 @@ httpServer.listen(PORT, '0.0.0.0', async () => {
     if (dbStatus.success) {
       await initializeDatabase();
       startTelegramAdminBot();
+      startPublicDistributionBot();
     }
   } else {
     console.log(`⚠️ DATABASE_URL is not configured in .env.`);
