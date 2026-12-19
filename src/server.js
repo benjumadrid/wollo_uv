@@ -67,6 +67,20 @@ app.get('/', (req, res) => {
 // API Routes
 app.use('/api', apiRoutes);
 
+// Public Privacy Policy Page (for Google OAuth Consent Screen)
+app.get('/privacy', (req, res) => {
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>KIOT App Privacy Policy</title></head>
+<body style="font-family:sans-serif;max-width:680px;margin:40px auto;padding:0 18px;color:#1e293b;line-height:1.6;">
+  <h1 style="color:#046C4E;">KIOT App Privacy Policy</h1>
+  <p>KIOT App (for Wollo University — Kombolcha Institute of Technology students) collects only your name, email address, department, and academic year to provide grade predictions, Academic Vault access, and Lost & Found campus services.</p>
+  <p>We never sell or share your personal data with third parties. Passwords are encrypted and never visible to anyone.</p>
+  <p>Contact: benjaminhabtamu341@gmail.com</p>
+</body>
+</html>`);
+});
+
 // Public Interactive Download Page
 app.get('/download', (req, res) => {
   const apkUrl = 'https://expo.dev/artifacts/eas/EeSeZDZvE_--BR8M-q5K0ZLezlyce-xz4VjYg59KhWQ.apk';
