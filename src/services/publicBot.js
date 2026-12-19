@@ -2,12 +2,15 @@ import pool from '../config/db.js';
 
 let publicLastUpdateId = 0;
 let cachedApkMsg = null; // { chatId, messageId }
+let botStarted = false;
+let tablesEnsured = false;
 
 const DOWNLOAD_PAGE_URL = 'https://wollo-uv.onrender.com/download';
 const DIRECT_APK_URL =
   'https://expo.dev/artifacts/eas/EeSeZDZvE_--BR8M-q5K0ZLezlyce-xz4VjYg59KhWQ.apk';
 
 async function ensureBotSettingsTable() {
+  if (tablesEnsured) return;
   await pool.query(`
     CREATE TABLE IF NOT EXISTS bot_settings (
       key VARCHAR(100) PRIMARY KEY,
@@ -15,6 +18,29 @@ async function ensureBotSettingsTable() {
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
   `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS bot_processed_updates (
+      update_id BIGINT PRIMARY KEY,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+  tablesEnsured = true;
+}
+
+async function claimUpdate(updateId) {
+  try {
+    await ensureBotSettingsTable();
+    const res = await pool.query(
+      `INSERT INTO bot_processed_updates (update_id)
+       VALUES ($1)
+       ON CONFLICT (update_id) DO NOTHING
+       RETURNING update_id`,
+      [updateId]
+    );
+    return res.rows.length > 0;
+  } catch {
+    return true;
+  }
 }
 
 async function getStoredApkMessage() {
@@ -76,6 +102,9 @@ const WELCOME_TEXT = [
 ].join('\n');
 
 export const startPublicDistributionBot = () => {
+  if (botStarted) return;
+  botStarted = true;
+
   const token = process.env.PUBLIC_BOT_TOKEN;
   const adminChatId = process.env.TELEGRAM_CHAT_ID;
   if (!token) {
@@ -85,6 +114,7 @@ export const startPublicDistributionBot = () => {
 
   console.log('🤖 Public distribution bot (@KIOTuserAppBot) polling started.');
   const processedIds = new Set();
+  const recentChatReply = new Map();
 
   const poll = async () => {
     try {
@@ -103,6 +133,10 @@ export const startPublicDistributionBot = () => {
             const msg = update.message;
             if (!msg) continue;
 
+            // Database-level deduplication so overlapping Render instances never reply twice
+            const claimed = await claimUpdate(update.update_id);
+            if (!claimed) continue;
+
             const chatId = String(msg.chat.id);
 
             // Allow admin to send KIOT-App.apk directly to @KIOTuserAppBot to cache its message for copyMessage
@@ -114,6 +148,13 @@ export const startPublicDistributionBot = () => {
               });
               continue;
             }
+
+            // Prevent double-tap duplicate replies within 3 seconds
+            const now = Date.now();
+            const lastReply = recentChatReply.get(chatId) || 0;
+            if (now - lastReply < 3000) continue;
+            recentChatReply.set(chatId, now);
+            if (recentChatReply.size > 500) recentChatReply.clear();
 
             const replyMarkup = {
               inline_keyboard: [
