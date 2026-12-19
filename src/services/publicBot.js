@@ -84,60 +84,70 @@ export const startPublicDistributionBot = () => {
   }
 
   console.log('🤖 Public distribution bot (@KIOTuserAppBot) polling started.');
+  const processedIds = new Set();
 
-  setInterval(async () => {
+  const poll = async () => {
     try {
       const res = await fetch(
         `https://api.telegram.org/bot${token}/getUpdates?offset=${publicLastUpdateId + 1}&timeout=5`
       );
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!data.ok || !Array.isArray(data.result)) return;
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.result)) {
+          for (const update of data.result) {
+            publicLastUpdateId = Math.max(publicLastUpdateId, update.update_id);
+            if (processedIds.has(update.update_id)) continue;
+            processedIds.add(update.update_id);
+            if (processedIds.size > 500) processedIds.clear();
 
-      for (const update of data.result) {
-        publicLastUpdateId = Math.max(publicLastUpdateId, update.update_id);
-        const msg = update.message;
-        if (!msg) continue;
+            const msg = update.message;
+            if (!msg) continue;
 
-        const chatId = String(msg.chat.id);
+            const chatId = String(msg.chat.id);
 
-        // Allow admin to send KIOT-App.apk directly to @KIOTuserAppBot to cache its message for copyMessage
-        if (msg.document && adminChatId && chatId === String(adminChatId)) {
-          await saveApkMessage(chatId, msg.message_id);
-          await tgCall(token, 'sendMessage', {
-            chat_id: chatId,
-            text: `✅ Saved ${msg.document.file_name || 'KIOT-App.apk'}! Every student who sends /start will now receive this .apk file directly in Telegram.`
-          });
-          continue;
-        }
+            // Allow admin to send KIOT-App.apk directly to @KIOTuserAppBot to cache its message for copyMessage
+            if (msg.document && adminChatId && chatId === String(adminChatId)) {
+              await saveApkMessage(chatId, msg.message_id);
+              await tgCall(token, 'sendMessage', {
+                chat_id: chatId,
+                text: `✅ Saved ${msg.document.file_name || 'KIOT-App.apk'}! Every student who sends /start will now receive this .apk file directly in Telegram.`
+              });
+              continue;
+            }
 
-        const replyMarkup = {
-          inline_keyboard: [
-            [{ text: '⬇ Download KIOT App (.APK)', url: DOWNLOAD_PAGE_URL }],
-            [{ text: '📦 Direct .APK File Link', url: DIRECT_APK_URL }],
-            [{ text: '💬 Support (@Benju_Madridsta)', url: 'https://t.me/Benju_Madridsta' }]
-          ]
-        };
+            const replyMarkup = {
+              inline_keyboard: [
+                [{ text: '⬇ Download KIOT App (.APK)', url: DOWNLOAD_PAGE_URL }],
+                [{ text: '📦 Direct .APK File Link', url: DIRECT_APK_URL }],
+                [{ text: '💬 Support (@Benju_Madridsta)', url: 'https://t.me/Benju_Madridsta' }]
+              ]
+            };
 
-        await tgCall(token, 'sendMessage', {
-          chat_id: chatId,
-          text: WELCOME_TEXT,
-          parse_mode: 'HTML',
-          reply_markup: replyMarkup
-        });
+            await tgCall(token, 'sendMessage', {
+              chat_id: chatId,
+              text: WELCOME_TEXT,
+              parse_mode: 'HTML',
+              reply_markup: replyMarkup
+            });
 
-        const apkMsg = await getStoredApkMessage();
-        if (apkMsg?.chatId && apkMsg?.messageId) {
-          await tgCall(token, 'copyMessage', {
-            chat_id: chatId,
-            from_chat_id: apkMsg.chatId,
-            message_id: apkMsg.messageId,
-            caption: '📱 KIOT App (Latest Android .APK) — Tap to install!'
-          });
+            const apkMsg = await getStoredApkMessage();
+            if (apkMsg?.chatId && apkMsg?.messageId) {
+              await tgCall(token, 'copyMessage', {
+                chat_id: chatId,
+                from_chat_id: apkMsg.chatId,
+                message_id: apkMsg.messageId,
+                caption: '📱 KIOT App (Latest Android .APK) — Tap to install!'
+              });
+            }
+          }
         }
       }
     } catch {
       // Ignore transient network errors
+    } finally {
+      setTimeout(poll, 2000);
     }
-  }, 4000);
+  };
+
+  poll();
 };
