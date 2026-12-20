@@ -67,7 +67,7 @@ export const getResources = async (req, res) => {
       paramIndex++;
     }
 
-    queryText += ` ORDER BY r.upvotes DESC, r.created_at DESC`;
+    queryText += ` ORDER BY r.created_at DESC, r.upvotes DESC`;
 
     const result = await pool.query(queryText, params);
     return res.json(result.rows);
